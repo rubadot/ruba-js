@@ -1,0 +1,29 @@
+import * as z from "zod/v4-mini";
+
+export type OrdersInvoiceRequest = {
+  /**
+   * The order ID.
+   */
+  id: string;
+};
+
+/** @internal */
+export type OrdersInvoiceRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const OrdersInvoiceRequest$outboundSchema: z.ZodMiniType<
+  OrdersInvoiceRequest$Outbound,
+  OrdersInvoiceRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function ordersInvoiceRequestToJSON(
+  ordersInvoiceRequest: OrdersInvoiceRequest,
+): string {
+  return JSON.stringify(
+    OrdersInvoiceRequest$outboundSchema.parse(ordersInvoiceRequest),
+  );
+}

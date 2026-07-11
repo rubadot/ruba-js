@@ -1,0 +1,36 @@
+import * as z from "zod/v4-mini";
+import { remap as remap$ } from "../../lib/primitives.js";
+
+export type CustomerBenefitGrantCustomUpdate = {
+  benefitType: "custom";
+};
+
+/** @internal */
+export type CustomerBenefitGrantCustomUpdate$Outbound = {
+  benefit_type: "custom";
+};
+
+/** @internal */
+export const CustomerBenefitGrantCustomUpdate$outboundSchema: z.ZodMiniType<
+  CustomerBenefitGrantCustomUpdate$Outbound,
+  CustomerBenefitGrantCustomUpdate
+> = z.pipe(
+  z.object({
+    benefitType: z.literal("custom"),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      benefitType: "benefit_type",
+    });
+  }),
+);
+
+export function customerBenefitGrantCustomUpdateToJSON(
+  customerBenefitGrantCustomUpdate: CustomerBenefitGrantCustomUpdate,
+): string {
+  return JSON.stringify(
+    CustomerBenefitGrantCustomUpdate$outboundSchema.parse(
+      customerBenefitGrantCustomUpdate,
+    ),
+  );
+}

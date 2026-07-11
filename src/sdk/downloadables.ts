@@ -1,0 +1,31 @@
+import { customerPortalDownloadablesList } from "../funcs/customerPortalDownloadablesList.js";
+import { ClientSDK, RequestOptions } from "../lib/sdks.js";
+import {
+  CustomerPortalDownloadablesListRequest,
+  CustomerPortalDownloadablesListResponse,
+  CustomerPortalDownloadablesListSecurity,
+} from "../models/operations/customerportaldownloadableslist.js";
+import { PageIterator, unwrapResultIterator } from "../types/operations.js";
+
+export class Downloadables extends ClientSDK {
+  /**
+   * List Downloadables
+   *
+   * @remarks
+   * **Scopes**: `customer_portal:read` `customer_portal:write`
+   */
+  async list(
+    security: CustomerPortalDownloadablesListSecurity,
+    request: CustomerPortalDownloadablesListRequest,
+    options?: RequestOptions,
+  ): Promise<
+    PageIterator<CustomerPortalDownloadablesListResponse, { page: number }>
+  > {
+    return unwrapResultIterator(customerPortalDownloadablesList(
+      this,
+      security,
+      request,
+      options,
+    ));
+  }
+}

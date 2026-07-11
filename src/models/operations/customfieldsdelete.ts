@@ -1,0 +1,29 @@
+import * as z from "zod/v4-mini";
+
+export type CustomFieldsDeleteRequest = {
+  /**
+   * The custom field ID.
+   */
+  id: string;
+};
+
+/** @internal */
+export type CustomFieldsDeleteRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const CustomFieldsDeleteRequest$outboundSchema: z.ZodMiniType<
+  CustomFieldsDeleteRequest$Outbound,
+  CustomFieldsDeleteRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function customFieldsDeleteRequestToJSON(
+  customFieldsDeleteRequest: CustomFieldsDeleteRequest,
+): string {
+  return JSON.stringify(
+    CustomFieldsDeleteRequest$outboundSchema.parse(customFieldsDeleteRequest),
+  );
+}

@@ -1,0 +1,15 @@
+# CustomerWalletSortProperty
+
+## Example Usage
+
+```typescript
+import { CustomerWalletSortProperty } from "@getruba/sdk/models/components/customerwalletsortproperty.js";
+
+let value: CustomerWalletSortProperty = "-balance";
+```
+
+## Values
+
+```typescript
+"created_at" | "-created_at" | "balance" | "-balance"
+```

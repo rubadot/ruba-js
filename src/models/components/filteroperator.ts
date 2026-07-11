@@ -1,0 +1,26 @@
+import * as z from "zod/v4-mini";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
+
+export const FilterOperator = {
+  Eq: "eq",
+  Ne: "ne",
+  Gt: "gt",
+  Gte: "gte",
+  Lt: "lt",
+  Lte: "lte",
+  Like: "like",
+  NotLike: "not_like",
+} as const;
+export type FilterOperator = OpenEnum<typeof FilterOperator>;
+
+/** @internal */
+export const FilterOperator$inboundSchema: z.ZodMiniType<
+  FilterOperator,
+  unknown
+> = openEnums.inboundSchema(FilterOperator);
+/** @internal */
+export const FilterOperator$outboundSchema: z.ZodMiniType<
+  string,
+  FilterOperator
+> = openEnums.outboundSchema(FilterOperator);

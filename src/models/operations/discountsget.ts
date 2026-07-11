@@ -1,0 +1,29 @@
+import * as z from "zod/v4-mini";
+
+export type DiscountsGetRequest = {
+  /**
+   * The discount ID.
+   */
+  id: string;
+};
+
+/** @internal */
+export type DiscountsGetRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const DiscountsGetRequest$outboundSchema: z.ZodMiniType<
+  DiscountsGetRequest$Outbound,
+  DiscountsGetRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function discountsGetRequestToJSON(
+  discountsGetRequest: DiscountsGetRequest,
+): string {
+  return JSON.stringify(
+    DiscountsGetRequest$outboundSchema.parse(discountsGetRequest),
+  );
+}

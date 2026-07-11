@@ -1,0 +1,26 @@
+import * as z from "zod/v4-mini";
+
+export type LicenseKeysGetRequest = {
+  id: string;
+};
+
+/** @internal */
+export type LicenseKeysGetRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const LicenseKeysGetRequest$outboundSchema: z.ZodMiniType<
+  LicenseKeysGetRequest$Outbound,
+  LicenseKeysGetRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function licenseKeysGetRequestToJSON(
+  licenseKeysGetRequest: LicenseKeysGetRequest,
+): string {
+  return JSON.stringify(
+    LicenseKeysGetRequest$outboundSchema.parse(licenseKeysGetRequest),
+  );
+}

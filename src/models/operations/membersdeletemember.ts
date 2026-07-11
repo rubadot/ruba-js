@@ -1,0 +1,26 @@
+import * as z from "zod/v4-mini";
+
+export type MembersDeleteMemberRequest = {
+  id: string;
+};
+
+/** @internal */
+export type MembersDeleteMemberRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const MembersDeleteMemberRequest$outboundSchema: z.ZodMiniType<
+  MembersDeleteMemberRequest$Outbound,
+  MembersDeleteMemberRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function membersDeleteMemberRequestToJSON(
+  membersDeleteMemberRequest: MembersDeleteMemberRequest,
+): string {
+  return JSON.stringify(
+    MembersDeleteMemberRequest$outboundSchema.parse(membersDeleteMemberRequest),
+  );
+}

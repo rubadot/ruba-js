@@ -1,0 +1,29 @@
+import * as z from "zod/v4-mini";
+
+export type MetricsGetDashboardRequest = {
+  /**
+   * The metric dashboard ID.
+   */
+  id: string;
+};
+
+/** @internal */
+export type MetricsGetDashboardRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const MetricsGetDashboardRequest$outboundSchema: z.ZodMiniType<
+  MetricsGetDashboardRequest$Outbound,
+  MetricsGetDashboardRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function metricsGetDashboardRequestToJSON(
+  metricsGetDashboardRequest: MetricsGetDashboardRequest,
+): string {
+  return JSON.stringify(
+    MetricsGetDashboardRequest$outboundSchema.parse(metricsGetDashboardRequest),
+  );
+}

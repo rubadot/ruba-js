@@ -1,0 +1,30 @@
+import * as z from "zod/v4-mini";
+
+export type OrganizationIndividualLegalEntitySchema = {
+  type: "individual";
+};
+
+/** @internal */
+export type OrganizationIndividualLegalEntitySchema$Outbound = {
+  type: "individual";
+};
+
+/** @internal */
+export const OrganizationIndividualLegalEntitySchema$outboundSchema:
+  z.ZodMiniType<
+    OrganizationIndividualLegalEntitySchema$Outbound,
+    OrganizationIndividualLegalEntitySchema
+  > = z.object({
+    type: z.literal("individual"),
+  });
+
+export function organizationIndividualLegalEntitySchemaToJSON(
+  organizationIndividualLegalEntitySchema:
+    OrganizationIndividualLegalEntitySchema,
+): string {
+  return JSON.stringify(
+    OrganizationIndividualLegalEntitySchema$outboundSchema.parse(
+      organizationIndividualLegalEntitySchema,
+    ),
+  );
+}

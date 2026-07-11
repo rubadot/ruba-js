@@ -1,0 +1,15 @@
+import * as z from "zod/v4-mini";
+import { ClosedEnum } from "../../types/enums.js";
+
+export const MeterSortProperty = {
+  CreatedAt: "created_at",
+  MinusCreatedAt: "-created_at",
+  Name: "name",
+  MinusName: "-name",
+} as const;
+export type MeterSortProperty = ClosedEnum<typeof MeterSortProperty>;
+
+/** @internal */
+export const MeterSortProperty$outboundSchema: z.ZodMiniEnum<
+  typeof MeterSortProperty
+> = z.enum(MeterSortProperty);

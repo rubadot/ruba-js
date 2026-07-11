@@ -1,0 +1,36 @@
+import * as z from "zod/v4-mini";
+import { remap as remap$ } from "../../lib/primitives.js";
+
+export type CustomerSeatsGetClaimInfoRequest = {
+  invitationToken: string;
+};
+
+/** @internal */
+export type CustomerSeatsGetClaimInfoRequest$Outbound = {
+  invitation_token: string;
+};
+
+/** @internal */
+export const CustomerSeatsGetClaimInfoRequest$outboundSchema: z.ZodMiniType<
+  CustomerSeatsGetClaimInfoRequest$Outbound,
+  CustomerSeatsGetClaimInfoRequest
+> = z.pipe(
+  z.object({
+    invitationToken: z.string(),
+  }),
+  z.transform((v) => {
+    return remap$(v, {
+      invitationToken: "invitation_token",
+    });
+  }),
+);
+
+export function customerSeatsGetClaimInfoRequestToJSON(
+  customerSeatsGetClaimInfoRequest: CustomerSeatsGetClaimInfoRequest,
+): string {
+  return JSON.stringify(
+    CustomerSeatsGetClaimInfoRequest$outboundSchema.parse(
+      customerSeatsGetClaimInfoRequest,
+    ),
+  );
+}

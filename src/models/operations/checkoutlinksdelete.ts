@@ -1,0 +1,29 @@
+import * as z from "zod/v4-mini";
+
+export type CheckoutLinksDeleteRequest = {
+  /**
+   * The checkout link ID.
+   */
+  id: string;
+};
+
+/** @internal */
+export type CheckoutLinksDeleteRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const CheckoutLinksDeleteRequest$outboundSchema: z.ZodMiniType<
+  CheckoutLinksDeleteRequest$Outbound,
+  CheckoutLinksDeleteRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function checkoutLinksDeleteRequestToJSON(
+  checkoutLinksDeleteRequest: CheckoutLinksDeleteRequest,
+): string {
+  return JSON.stringify(
+    CheckoutLinksDeleteRequest$outboundSchema.parse(checkoutLinksDeleteRequest),
+  );
+}

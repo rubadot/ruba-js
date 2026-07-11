@@ -1,0 +1,25 @@
+import * as z from "zod/v4-mini";
+
+/**
+ * Properties for creating a benefit of type `feature_flag`.
+ */
+export type BenefitFeatureFlagCreateProperties = {};
+
+/** @internal */
+export type BenefitFeatureFlagCreateProperties$Outbound = {};
+
+/** @internal */
+export const BenefitFeatureFlagCreateProperties$outboundSchema: z.ZodMiniType<
+  BenefitFeatureFlagCreateProperties$Outbound,
+  BenefitFeatureFlagCreateProperties
+> = z.object({});
+
+export function benefitFeatureFlagCreatePropertiesToJSON(
+  benefitFeatureFlagCreateProperties: BenefitFeatureFlagCreateProperties,
+): string {
+  return JSON.stringify(
+    BenefitFeatureFlagCreateProperties$outboundSchema.parse(
+      benefitFeatureFlagCreateProperties,
+    ),
+  );
+}

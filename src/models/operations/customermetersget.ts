@@ -1,0 +1,29 @@
+import * as z from "zod/v4-mini";
+
+export type CustomerMetersGetRequest = {
+  /**
+   * The customer meter ID.
+   */
+  id: string;
+};
+
+/** @internal */
+export type CustomerMetersGetRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const CustomerMetersGetRequest$outboundSchema: z.ZodMiniType<
+  CustomerMetersGetRequest$Outbound,
+  CustomerMetersGetRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function customerMetersGetRequestToJSON(
+  customerMetersGetRequest: CustomerMetersGetRequest,
+): string {
+  return JSON.stringify(
+    CustomerMetersGetRequest$outboundSchema.parse(customerMetersGetRequest),
+  );
+}

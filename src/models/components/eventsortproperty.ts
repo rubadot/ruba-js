@@ -1,0 +1,13 @@
+import * as z from "zod/v4-mini";
+import { ClosedEnum } from "../../types/enums.js";
+
+export const EventSortProperty = {
+  Timestamp: "timestamp",
+  MinusTimestamp: "-timestamp",
+} as const;
+export type EventSortProperty = ClosedEnum<typeof EventSortProperty>;
+
+/** @internal */
+export const EventSortProperty$outboundSchema: z.ZodMiniEnum<
+  typeof EventSortProperty
+> = z.enum(EventSortProperty);

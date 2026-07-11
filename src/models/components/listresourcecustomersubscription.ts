@@ -1,0 +1,33 @@
+import * as z from "zod/v4-mini";
+import { safeParse } from "../../lib/schemas.js";
+import { Result as SafeParseResult } from "../../types/fp.js";
+import { SDKValidationError } from "../errors/sdkvalidationerror.js";
+import {
+  CustomerSubscription,
+  CustomerSubscription$inboundSchema,
+} from "./customersubscription.js";
+import { Pagination, Pagination$inboundSchema } from "./pagination.js";
+
+export type ListResourceCustomerSubscription = {
+  items: Array<CustomerSubscription>;
+  pagination: Pagination;
+};
+
+/** @internal */
+export const ListResourceCustomerSubscription$inboundSchema: z.ZodMiniType<
+  ListResourceCustomerSubscription,
+  unknown
+> = z.object({
+  items: z.array(CustomerSubscription$inboundSchema),
+  pagination: Pagination$inboundSchema,
+});
+
+export function listResourceCustomerSubscriptionFromJSON(
+  jsonString: string,
+): SafeParseResult<ListResourceCustomerSubscription, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ListResourceCustomerSubscription$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListResourceCustomerSubscription' from JSON`,
+  );
+}

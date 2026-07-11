@@ -1,0 +1,21 @@
+import * as z from "zod/v4-mini";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
+
+export const WebhookFormat = {
+  Raw: "raw",
+  Discord: "discord",
+  Slack: "slack",
+} as const;
+export type WebhookFormat = OpenEnum<typeof WebhookFormat>;
+
+/** @internal */
+export const WebhookFormat$inboundSchema: z.ZodMiniType<
+  WebhookFormat,
+  unknown
+> = openEnums.inboundSchema(WebhookFormat);
+/** @internal */
+export const WebhookFormat$outboundSchema: z.ZodMiniType<
+  string,
+  WebhookFormat
+> = openEnums.outboundSchema(WebhookFormat);

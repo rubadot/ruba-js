@@ -1,0 +1,16 @@
+import * as z from "zod/v4-mini";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
+
+export const SeatTierType = {
+  Volume: "volume",
+  Graduated: "graduated",
+} as const;
+export type SeatTierType = OpenEnum<typeof SeatTierType>;
+
+/** @internal */
+export const SeatTierType$inboundSchema: z.ZodMiniType<SeatTierType, unknown> =
+  openEnums.inboundSchema(SeatTierType);
+/** @internal */
+export const SeatTierType$outboundSchema: z.ZodMiniType<string, SeatTierType> =
+  openEnums.outboundSchema(SeatTierType);

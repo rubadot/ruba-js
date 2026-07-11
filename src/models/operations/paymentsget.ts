@@ -1,0 +1,29 @@
+import * as z from "zod/v4-mini";
+
+export type PaymentsGetRequest = {
+  /**
+   * The payment ID.
+   */
+  id: string;
+};
+
+/** @internal */
+export type PaymentsGetRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const PaymentsGetRequest$outboundSchema: z.ZodMiniType<
+  PaymentsGetRequest$Outbound,
+  PaymentsGetRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function paymentsGetRequestToJSON(
+  paymentsGetRequest: PaymentsGetRequest,
+): string {
+  return JSON.stringify(
+    PaymentsGetRequest$outboundSchema.parse(paymentsGetRequest),
+  );
+}

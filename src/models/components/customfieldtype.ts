@@ -1,0 +1,16 @@
+import * as z from "zod/v4-mini";
+import { ClosedEnum } from "../../types/enums.js";
+
+export const CustomFieldType = {
+  Text: "text",
+  Number: "number",
+  Date: "date",
+  Checkbox: "checkbox",
+  Select: "select",
+} as const;
+export type CustomFieldType = ClosedEnum<typeof CustomFieldType>;
+
+/** @internal */
+export const CustomFieldType$outboundSchema: z.ZodMiniEnum<
+  typeof CustomFieldType
+> = z.enum(CustomFieldType);

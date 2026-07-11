@@ -1,0 +1,29 @@
+import * as z from "zod/v4-mini";
+
+export type CheckoutLinksGetRequest = {
+  /**
+   * The checkout link ID.
+   */
+  id: string;
+};
+
+/** @internal */
+export type CheckoutLinksGetRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const CheckoutLinksGetRequest$outboundSchema: z.ZodMiniType<
+  CheckoutLinksGetRequest$Outbound,
+  CheckoutLinksGetRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function checkoutLinksGetRequestToJSON(
+  checkoutLinksGetRequest: CheckoutLinksGetRequest,
+): string {
+  return JSON.stringify(
+    CheckoutLinksGetRequest$outboundSchema.parse(checkoutLinksGetRequest),
+  );
+}

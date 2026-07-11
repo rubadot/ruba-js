@@ -1,0 +1,19 @@
+import * as z from "zod/v4-mini";
+import { ClosedEnum } from "../../types/enums.js";
+
+export const BenefitGrantSortProperty = {
+  CreatedAt: "created_at",
+  MinusCreatedAt: "-created_at",
+  GrantedAt: "granted_at",
+  MinusGrantedAt: "-granted_at",
+  RevokedAt: "revoked_at",
+  MinusRevokedAt: "-revoked_at",
+} as const;
+export type BenefitGrantSortProperty = ClosedEnum<
+  typeof BenefitGrantSortProperty
+>;
+
+/** @internal */
+export const BenefitGrantSortProperty$outboundSchema: z.ZodMiniEnum<
+  typeof BenefitGrantSortProperty
+> = z.enum(BenefitGrantSortProperty);

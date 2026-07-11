@@ -1,0 +1,29 @@
+import * as z from "zod/v4-mini";
+
+export type DisputesGetRequest = {
+  /**
+   * The dispute ID.
+   */
+  id: string;
+};
+
+/** @internal */
+export type DisputesGetRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const DisputesGetRequest$outboundSchema: z.ZodMiniType<
+  DisputesGetRequest$Outbound,
+  DisputesGetRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function disputesGetRequestToJSON(
+  disputesGetRequest: DisputesGetRequest,
+): string {
+  return JSON.stringify(
+    DisputesGetRequest$outboundSchema.parse(disputesGetRequest),
+  );
+}

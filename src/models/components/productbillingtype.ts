@@ -1,0 +1,13 @@
+import * as z from "zod/v4-mini";
+import { ClosedEnum } from "../../types/enums.js";
+
+export const ProductBillingType = {
+  OneTime: "one_time",
+  Recurring: "recurring",
+} as const;
+export type ProductBillingType = ClosedEnum<typeof ProductBillingType>;
+
+/** @internal */
+export const ProductBillingType$outboundSchema: z.ZodMiniEnum<
+  typeof ProductBillingType
+> = z.enum(ProductBillingType);

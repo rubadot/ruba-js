@@ -1,0 +1,19 @@
+import * as z from "zod/v4-mini";
+import { ClosedEnum } from "../../types/enums.js";
+
+export const PaymentSortProperty = {
+  CreatedAt: "created_at",
+  MinusCreatedAt: "-created_at",
+  Status: "status",
+  MinusStatus: "-status",
+  Amount: "amount",
+  MinusAmount: "-amount",
+  Method: "method",
+  MinusMethod: "-method",
+} as const;
+export type PaymentSortProperty = ClosedEnum<typeof PaymentSortProperty>;
+
+/** @internal */
+export const PaymentSortProperty$outboundSchema: z.ZodMiniEnum<
+  typeof PaymentSortProperty
+> = z.enum(PaymentSortProperty);

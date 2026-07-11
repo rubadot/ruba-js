@@ -1,0 +1,26 @@
+import * as z from "zod/v4-mini";
+
+export type BenefitsGetRequest = {
+  id: string;
+};
+
+/** @internal */
+export type BenefitsGetRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const BenefitsGetRequest$outboundSchema: z.ZodMiniType<
+  BenefitsGetRequest$Outbound,
+  BenefitsGetRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function benefitsGetRequestToJSON(
+  benefitsGetRequest: BenefitsGetRequest,
+): string {
+  return JSON.stringify(
+    BenefitsGetRequest$outboundSchema.parse(benefitsGetRequest),
+  );
+}

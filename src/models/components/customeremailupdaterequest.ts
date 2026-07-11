@@ -1,0 +1,26 @@
+import * as z from "zod/v4-mini";
+
+export type CustomerEmailUpdateRequest = {
+  email: string;
+};
+
+/** @internal */
+export type CustomerEmailUpdateRequest$Outbound = {
+  email: string;
+};
+
+/** @internal */
+export const CustomerEmailUpdateRequest$outboundSchema: z.ZodMiniType<
+  CustomerEmailUpdateRequest$Outbound,
+  CustomerEmailUpdateRequest
+> = z.object({
+  email: z.string(),
+});
+
+export function customerEmailUpdateRequestToJSON(
+  customerEmailUpdateRequest: CustomerEmailUpdateRequest,
+): string {
+  return JSON.stringify(
+    CustomerEmailUpdateRequest$outboundSchema.parse(customerEmailUpdateRequest),
+  );
+}

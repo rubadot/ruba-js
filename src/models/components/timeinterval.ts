@@ -1,0 +1,15 @@
+import * as z from "zod/v4-mini";
+import { ClosedEnum } from "../../types/enums.js";
+
+export const TimeInterval = {
+  Year: "year",
+  Month: "month",
+  Week: "week",
+  Day: "day",
+  Hour: "hour",
+} as const;
+export type TimeInterval = ClosedEnum<typeof TimeInterval>;
+
+/** @internal */
+export const TimeInterval$outboundSchema: z.ZodMiniEnum<typeof TimeInterval> = z
+  .enum(TimeInterval);

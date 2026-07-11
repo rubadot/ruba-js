@@ -1,0 +1,26 @@
+import * as z from "zod/v4-mini";
+
+export type MembersGetMemberRequest = {
+  id: string;
+};
+
+/** @internal */
+export type MembersGetMemberRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const MembersGetMemberRequest$outboundSchema: z.ZodMiniType<
+  MembersGetMemberRequest$Outbound,
+  MembersGetMemberRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function membersGetMemberRequestToJSON(
+  membersGetMemberRequest: MembersGetMemberRequest,
+): string {
+  return JSON.stringify(
+    MembersGetMemberRequest$outboundSchema.parse(membersGetMemberRequest),
+  );
+}

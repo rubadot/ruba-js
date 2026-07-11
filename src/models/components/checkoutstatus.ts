@@ -1,0 +1,23 @@
+import * as z from "zod/v4-mini";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
+
+export const CheckoutStatus = {
+  Open: "open",
+  Expired: "expired",
+  Confirmed: "confirmed",
+  Succeeded: "succeeded",
+  Failed: "failed",
+} as const;
+export type CheckoutStatus = OpenEnum<typeof CheckoutStatus>;
+
+/** @internal */
+export const CheckoutStatus$inboundSchema: z.ZodMiniType<
+  CheckoutStatus,
+  unknown
+> = openEnums.inboundSchema(CheckoutStatus);
+/** @internal */
+export const CheckoutStatus$outboundSchema: z.ZodMiniType<
+  string,
+  CheckoutStatus
+> = openEnums.outboundSchema(CheckoutStatus);

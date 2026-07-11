@@ -1,0 +1,30 @@
+import * as z from "zod/v4-mini";
+
+export type CustomerPortalCustomersCheckEmailUpdateRequest = {
+  token: string;
+};
+
+/** @internal */
+export type CustomerPortalCustomersCheckEmailUpdateRequest$Outbound = {
+  token: string;
+};
+
+/** @internal */
+export const CustomerPortalCustomersCheckEmailUpdateRequest$outboundSchema:
+  z.ZodMiniType<
+    CustomerPortalCustomersCheckEmailUpdateRequest$Outbound,
+    CustomerPortalCustomersCheckEmailUpdateRequest
+  > = z.object({
+    token: z.string(),
+  });
+
+export function customerPortalCustomersCheckEmailUpdateRequestToJSON(
+  customerPortalCustomersCheckEmailUpdateRequest:
+    CustomerPortalCustomersCheckEmailUpdateRequest,
+): string {
+  return JSON.stringify(
+    CustomerPortalCustomersCheckEmailUpdateRequest$outboundSchema.parse(
+      customerPortalCustomersCheckEmailUpdateRequest,
+    ),
+  );
+}

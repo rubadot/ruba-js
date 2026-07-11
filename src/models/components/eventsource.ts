@@ -1,0 +1,16 @@
+import * as z from "zod/v4-mini";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
+
+export const EventSource = {
+  System: "system",
+  User: "user",
+} as const;
+export type EventSource = OpenEnum<typeof EventSource>;
+
+/** @internal */
+export const EventSource$inboundSchema: z.ZodMiniType<EventSource, unknown> =
+  openEnums.inboundSchema(EventSource);
+/** @internal */
+export const EventSource$outboundSchema: z.ZodMiniType<string, EventSource> =
+  openEnums.outboundSchema(EventSource);

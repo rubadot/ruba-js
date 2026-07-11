@@ -1,0 +1,26 @@
+import * as z from "zod/v4-mini";
+
+export type FilesDeleteRequest = {
+  id: string;
+};
+
+/** @internal */
+export type FilesDeleteRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const FilesDeleteRequest$outboundSchema: z.ZodMiniType<
+  FilesDeleteRequest$Outbound,
+  FilesDeleteRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function filesDeleteRequestToJSON(
+  filesDeleteRequest: FilesDeleteRequest,
+): string {
+  return JSON.stringify(
+    FilesDeleteRequest$outboundSchema.parse(filesDeleteRequest),
+  );
+}

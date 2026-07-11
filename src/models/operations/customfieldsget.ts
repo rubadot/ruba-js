@@ -1,0 +1,29 @@
+import * as z from "zod/v4-mini";
+
+export type CustomFieldsGetRequest = {
+  /**
+   * The custom field ID.
+   */
+  id: string;
+};
+
+/** @internal */
+export type CustomFieldsGetRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const CustomFieldsGetRequest$outboundSchema: z.ZodMiniType<
+  CustomFieldsGetRequest$Outbound,
+  CustomFieldsGetRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function customFieldsGetRequestToJSON(
+  customFieldsGetRequest: CustomFieldsGetRequest,
+): string {
+  return JSON.stringify(
+    CustomFieldsGetRequest$outboundSchema.parse(customFieldsGetRequest),
+  );
+}

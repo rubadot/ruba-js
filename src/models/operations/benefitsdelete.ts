@@ -1,0 +1,26 @@
+import * as z from "zod/v4-mini";
+
+export type BenefitsDeleteRequest = {
+  id: string;
+};
+
+/** @internal */
+export type BenefitsDeleteRequest$Outbound = {
+  id: string;
+};
+
+/** @internal */
+export const BenefitsDeleteRequest$outboundSchema: z.ZodMiniType<
+  BenefitsDeleteRequest$Outbound,
+  BenefitsDeleteRequest
+> = z.object({
+  id: z.string(),
+});
+
+export function benefitsDeleteRequestToJSON(
+  benefitsDeleteRequest: BenefitsDeleteRequest,
+): string {
+  return JSON.stringify(
+    BenefitsDeleteRequest$outboundSchema.parse(benefitsDeleteRequest),
+  );
+}

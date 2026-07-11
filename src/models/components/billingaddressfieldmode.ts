@@ -1,0 +1,21 @@
+import * as z from "zod/v4-mini";
+import * as openEnums from "../../types/enums.js";
+import { OpenEnum } from "../../types/enums.js";
+
+export const BillingAddressFieldMode = {
+  Required: "required",
+  Optional: "optional",
+  Disabled: "disabled",
+} as const;
+export type BillingAddressFieldMode = OpenEnum<typeof BillingAddressFieldMode>;
+
+/** @internal */
+export const BillingAddressFieldMode$inboundSchema: z.ZodMiniType<
+  BillingAddressFieldMode,
+  unknown
+> = openEnums.inboundSchema(BillingAddressFieldMode);
+/** @internal */
+export const BillingAddressFieldMode$outboundSchema: z.ZodMiniType<
+  string,
+  BillingAddressFieldMode
+> = openEnums.outboundSchema(BillingAddressFieldMode);
