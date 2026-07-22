@@ -62,5 +62,5 @@ export const SDK_METADATA = {
   openapiDocVersion: "0.1.0",
   sdkVersion: "0.48.1",
   genVersion: "2.893.0",
-  userAgent: "ruba-sdk/typescript 0.48.2 @getruba/sdk",
+  userAgent: "ruba-sdk/typescript 0.48.3 @getruba/sdk",
 } as const;

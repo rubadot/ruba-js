@@ -17,3 +17,6 @@
 /.tshy
 /.tshy-*
 /__tests__
+**/*.test.*
+/src/test.ts
+/dist/**/test.*

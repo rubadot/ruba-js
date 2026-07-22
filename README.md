@@ -1,6 +1,6 @@
 # Ruba JavaScript SDK
 
-Use Ruba from Node.js, TypeScript, or a browser application. The package includes typed request models, response models, pagination helpers, error handling, and webhook verification.
+Use typed clients to connect JavaScript and TypeScript applications to Ruba payments, billing, customers, and webhooks. The package supports Node.js, browser runtimes, ES modules, and CommonJS.
 
 ## Install
 
